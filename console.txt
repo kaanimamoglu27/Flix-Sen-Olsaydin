@@ -1,0 +1,18 @@
+11-29 00:33:09.947  2563  2563 I Capacitor/Console: File:  - Line 2704 - Msg: onscript loading complete
+11-29 00:33:10.050  2563  2563 I Capacitor/Console: File:  - Line 5799 - Msg: Create CdvPurchase...
+11-29 00:33:12.058  2563  2563 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-29 00:33:12.064  2563  2563 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-29 00:33:13.112  2563  2563 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+11-29 00:33:19.338  2563  2563 I Capacitor/Console: File:  - Line 333 - Msg: {"status":"NOT_REQUIRED","isConsentFormAvailable":false,"canRequestAds":true,"privacyOptionsRequirementStatus":"NOT_REQUIRED"}
+11-29 00:33:19.339  2563  2563 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-29 00:33:19.474  2563  2563 W Capacitor/Console: File: https://localhost/native-bridge.js - Line 68 - Msg: store error [object Object]
+11-29 00:33:21.185  2563  2563 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+11-29 00:33:21.197  2563  2563 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-29 00:33:21.207  2563  2563 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+11-29 00:33:23.132  2563  2563 I chromium: [INFO:CONSOLE(1117)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1117)
+11-29 00:33:25.386  2563  2563 I chromium: [INFO:CONSOLE(1110)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.js?n=true&lv=sdk_20190107_RC02 (1110)
+11-29 00:33:31.992  2563  2563 I chromium: [INFO:CONSOLE(1117)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1117)
+11-29 00:33:35.295  2563  2563 I Capacitor/Console: File:  - Line 333 - Msg: {"adUnitId":"ca-app-pub-3940256099942544/1033173712"}
+11-29 00:33:36.913  2563  2563 I chromium: [INFO:CONSOLE(478)] "Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit"", source: https://www.gstatic.com/mysidia/5ce6e7161ac3453d7543f07da196ef3f.js?tag=addon/rewarded_video (478)
+11-29 00:33:37.102  2563  2563 I chromium: [INFO:CONSOLE(478)] "Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit"", source: https://www.gstatic.com/mysidia/5ce6e7161ac3453d7543f07da196ef3f.js?tag=addon/rewarded_video (478)
+11-29 00:33:40.332  2563  2563 I Capacitor/Console: File:  - Line 333 - Msg: {"adUnitId":"ca-app-pub-3940256099942544/5224354917"}
