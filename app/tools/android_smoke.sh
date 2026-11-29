@@ -11,7 +11,7 @@ adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "screenshot $1 ($(stat -c %s "$OUT/$1.png") bytes)"; }
 size=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); W=${size%x*}; H=${size#*x}
 echo "package $PKG, screen ${W}x${H}"
-sleep 35; shot 1-acilis
+sleep 35; adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1; sleep 2; shot 1-acilis
 tap() { adb shell input tap $((W*$1/100)) $((H*$2/100)); }
 tap 50 50; sleep 7; shot 2-orta-dokunus
 tap 50 75; sleep 7; shot 3-alt-dokunus
