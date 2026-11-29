@@ -6,6 +6,8 @@ PKG=$(python3 -c "import json;print(json.load(open('capacitor.config.json'))['ap
 APK=$(ls android/app/build/outputs/apk/debug/*.apk | head -1)
 OUT=smoke; mkdir -p "$OUT"
 adb install -r "$APK" || { echo "::error::install failed"; exit 1; }
+# a fresh emulator covers the game with the one-time "Viewing full screen" hint; mark it as already seen
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb logcat -c
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "screenshot $1 ($(stat -c %s "$OUT/$1.png") bytes)"; }
