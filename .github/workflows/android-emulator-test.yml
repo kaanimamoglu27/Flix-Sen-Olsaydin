@@ -1,0 +1,74 @@
+# Opens the Android build of the game on an emulator (no phone needed): installs the debug APK, starts the game,
+# taps a few times and fails if it crashed. Screenshots go to the branch "ekran-android-test" of this repo.
+# An emulator does not replace a real phone for ads, purchases and speed; it catches start-up and basic errors.
+# Runs when started by hand (Actions > Android emulator test > Run workflow), or on a push to a branch starting with "emu-".
+name: Android emulator test
+run-name: Flix Director Android emulator test
+on:
+  workflow_dispatch:
+  push:
+    branches: ['emu-**']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    env:
+      APP_VERSION: '0.0.1'
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - name: Game and Android project
+        run: |
+          set -e
+          pip install --quiet pillow
+          npm ci
+          python3 tools/build_www.py
+          [ -d node_modules/@capacitor/android ] || npm install --no-save --no-audit --no-fund "@capacitor/android@$(node -p "require('@capacitor/core/package.json').version")"
+          [ -d android ] || npx cap add android
+          npx cap sync android
+          python3 tools/android_setup.py
+      - name: Debug APK
+        run: cd android && ./gradlew --no-daemon assembleDebug
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Open the game on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          working-directory: app
+          script: bash tools/android_smoke.sh
+      - name: Publish the screenshots (branch ekran-android-test)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d smoke ] || { echo "no screenshots"; exit 0; }
+          P="$RUNNER_TEMP/pub"; rm -rf "$P"; mkdir -p "$P"
+          python3 - "$P" <<'PY'
+          import glob, os, sys
+          from PIL import Image
+          for f in sorted(glob.glob('smoke/*.png')):
+              im = Image.open(f).convert('RGB'); w = 540; im = im.resize((w, im.height * w // im.width), Image.LANCZOS)
+              im.save(os.path.join(sys.argv[1], os.path.basename(f)[:-4] + '.jpg'), quality=82)
+          PY
+          cp smoke/console.txt "$P/" 2>/dev/null || true
+          cd "$P" && git init -q -b ekran-android-test && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Android emulator screenshots, run $GITHUB_RUN_NUMBER ($GITHUB_SHA)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ekran-android-test
