@@ -10,8 +10,9 @@ window.FLIX_ADS_CONFIG = {
     IOS_REWARDED: 'ca-app-pub-9939733946730095/2730971979',      // rewarded: +40 coin (5 a day), undo a decision, sponsor money
     IOS_INTERSTITIAL: 'ca-app-pub-9939733946730095/1417890305',  // interstitial: before every 3rd match (none for Director Club)
     IOS_BANNER: '',
-    ANDROID_REWARDED: '',
-    ANDROID_INTERSTITIAL: '',
+    ANDROID_APP_ID: 'ca-app-pub-9939733946730095~3544094847',
+    ANDROID_REWARDED: 'ca-app-pub-9939733946730095/3675956784',
+    ANDROID_INTERSTITIAL: 'ca-app-pub-9939733946730095/8002214605',
     ANDROID_BANNER: ''
   },
   bannerEnabled: false,
