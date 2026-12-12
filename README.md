@@ -8,6 +8,14 @@ Hocanın yerine geç, kararını ver, gerçekte ne olduğunu gör.
 - **iOS uygulaması (TestFlight):** [flix-kick-up/direktor/app](https://github.com/kaanimamoglu27/flix-kick-up/tree/main/direktor/app) · yükleme rehberi: [TESTFLIGHT_REHBERI.md](https://github.com/kaanimamoglu27/flix-kick-up/blob/main/TESTFLIGHT_REHBERI.md)
 - **Canlı veri:** `flix-kick-up/tools/direktor-live.mjs`, GitHub Actions ile 20 dakikada bir çalışır (flix-kick-up reposunda `.github/workflows/direktor-live.yml`) ve flix-kick-up `gh-pages` dalındaki `direktor/live.json` dosyasını günceller. "Bu haftanın maçları" bu veriden her hafta kendiliğinden kurulur.
 
+## 1.4 (2026-12-12)
+- **Müzik ve yeni sesler:** bip sesleri kalktı. Stadyum orgu, kanun ve davulla on zamanlı bir curcuna; menü, kariyer ofisi, maç ve karar anı için ayrı parça. Tribün sesi olduğu gibi duruyor. Kod: `index.html` içinde ilk `<script>` (motor + `SEN_KIT`) ve `beep()`.
+- Ana ekranın altında **Ses** ve **Müzik** düğmeleri (maçta "Bağır" menüsünde de var).
+- **Donma düzeldi:** "Geri al · reklam" reklam yokken ya da yarıda kapatılınca maçı kilitliyordu; artık karar penceresi açık kalıyor, hak da yanmıyor.
+- Sonuç ekranının düğmeleri ilk 1 saniye kilitli.
+- Henüz olmayan ligler (1. Lig, Premier Lig, La Liga) "Yakında" diye fiyatıyla gösterilmiyor.
+- Sürüm 1.4: iş akışlarının varsayılanı eski kaldı (iOS 1.3, Android 1.3.3); başlatırken 1.4 yazılmalı.
+
 ## Nasıl oynanır
 1. **Hemen oyna** ile bu haftanın gerçek Süper Lig maçını aç, hangi takımın hocası olacağını seç.
 2. Üstte maç canlı oynanır. 30, 46, 60, 70 ve 80. dakikalarda oyun durur, altta karar kartları açılır.

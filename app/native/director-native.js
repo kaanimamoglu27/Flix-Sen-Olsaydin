@@ -145,19 +145,20 @@
   };
 
   // ---------- ads ----------
-  window.adShow = function (cb, reward) {
+  window.adShow = function (cb, reward, fail) {
+    // fail: the ad was missing or closed early, so whoever asked can carry on without the reward
     var F = window.FlixAds;
     if (!F) { cb(); return; }
     if (reward) {
       F.showRewarded(6000).then(function (r) {
         if (r === 'rewarded') cb();
-        else if (r === 'unavailable') toast('Şu an reklam yok, biraz sonra tekrar dene');
-      }, function () { toast('Şu an reklam yok, biraz sonra tekrar dene'); });
+        else { if (r === 'unavailable') toast('Şu an reklam yok, biraz sonra tekrar dene'); fail && fail(); }
+      }, function () { toast('Şu an reklam yok, biraz sonra tekrar dene'); fail && fail(); });
     } else {
       F.showInterstitial().then(function () { cb(); }, function () { cb(); });
     }
   };
-  window.rewardAd = function (cb) { if (ENT.club) { cb(); return; } window.adShow(cb, true); };
+  window.rewardAd = function (cb, fail) { if (ENT.club) { cb(); return; } window.adShow(cb, true, fail); };
   if (ENT.club && window.FlixAds) window.FlixAds.setAdsRemoved(true);
 
   // TL buttons in the unlock sheet buy the same thing with coins here, so only the coin button is shown
