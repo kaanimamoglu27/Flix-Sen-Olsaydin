@@ -1,0 +1,164 @@
+ok   s ilk acilista anlatim 
+ok   s ana ekrana gelir 
+ok   s acilis hatasiz []
+ok   m ilk acilista anlatim 
+ok   m ana ekrana gelir 
+ok   m acilis hatasiz []
+ok   gercek mac sonuna kadar oynandi 17
+    SÜPER LİG · 21 ARALIK PZT | ARKADAŞINA SOR | FIRTINA FK | GERÇEK SKOR | 0-1 | ŞİMŞEKSPOR | SONUCU DEĞİŞTİRDİN | SEN | GERÇEK HOCA | Skor | 0-0 | 0-1 | Kazanma ihtimali | %30 | %34 | Oyuncu değişikliği | 0 | 5 | Sen ayrıca 3 kez taktik değiştirdin. | KARAR KARAR | DK | SEN | HOCA | ETKİ | 30' | Hücum | ▲Eskihellec ▼Lopas Cabr. | ▲Djo ▼Habesoglo | 0 | 46' | De
+    Fırtına FK 0-0 Şimşekspor, takımın başında ben vardım. Gerçekte 0-1 bitmişti. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
+ok   gercek mac hatasiz []
+ok   s kazandi ilk 1 saniye kilitli 
+ok   s kazandi dugme ekranda, 44px, Devamdan uzak [{'x': 138.828125, 'y': 12, 'width': 165.171875, 'height': 44}, 504]
+    [4, 0, [2, 1]] Aslanspor 4-0 Kartal JK, takımın başında ben vardım. Gerçekte 2-1 bitmişti. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
+ok   s kazandi paylasim, reklam yok 
+ok   s vazgecince sessiz 
+ok   s hata yazisi ekrana sigiyor {'x': 22.40625, 'y': 173.234375, 'width': 275.1875, 'height': 85.1875}
+ok   s Devam calisiyor 
+ok   s kazandi hatasiz []
+ok   s kaybetti ilk 1 saniye kilitli 
+ok   s kaybetti dugme ekranda, 44px, Devamdan uzak [{'x': 138.828125, 'y': 12, 'width': 165.171875, 'height': 44}, 504]
+    [0, 3, [0, 0]] Kanarya SK 0-3 Aslanspor, takımın başında ben vardım. Gerçekte 0-0 bitmişti. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
+ok   s kaybetti paylasim, reklam yok 
+ok   s kaybetti hatasiz []
+ok   s ruya ilk 1 saniye kilitli 
+ok   s ruya dugme ekranda, 44px, Devamdan uzak [{'x': 138.828125, 'y': 12, 'width': 165.171875, 'height': 44}, 504]
+    [2, 2, None] Seyhan Gücü 2-2 Demirçelik SK, takımın başında ben vardım. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
+ok   s ruya paylasim, reklam yok 
+ok   s ruya hatasiz []
+ok   m kazandi ilk 1 saniye kilitli 
+ok   m kazandi dugme ekranda, 44px, Devamdan uzak [{'x': 208.828125, 'y': 12, 'width': 165.171875, 'height': 44}, 780]
+    [4, 0, [2, 1]] Aslanspor 4-0 Kartal JK, takımın başında ben vardım. Gerçekte 2-1 bitmişti. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
+ok   m kazandi paylasim, reklam yok 
+ok   m vazgecince sessiz 
+ok   m hata yazisi ekrana sigiyor {'x': 27.3046875, 'y': 278.125, 'width': 335.390625, 'height': 85.1875}
+ok   m Devam calisiyor 
+ok   m kazandi hatasiz []
+ok   l kazandi ilk 1 saniye kilitli 
+ok   l kazandi dugme ekranda, 44px, Devamdan uzak [{'x': 248.828125, 'y': 12, 'width': 165.171875, 'height': 44}, 868]
+    [4, 0, [2, 1]] Aslanspor 4-0 Kartal JK, takımın başında ben vardım. Gerçekte 2-1 bitmişti. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
+ok   l kazandi paylasim, reklam yok 
+ok   l vazgecince sessiz 
+ok   l hata yazisi ekrana sigiyor {'x': 30.1015625, 'y': 311.5625, 'width': 369.796875, 'height': 85.1875}
+ok   l Devam calisiyor 
+ok   l kazandi hatasiz []
+ok   l kaybetti ilk 1 saniye kilitli 
+ok   l kaybetti dugme ekranda, 44px, Devamdan uzak [{'x': 248.828125, 'y': 12, 'width': 165.171875, 'height': 44}, 868]
+    [0, 3, [0, 0]] Kanarya SK 0-3 Aslanspor, takımın başında ben vardım. Gerçekte 0-0 bitmişti. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
+ok   l kaybetti paylasim, reklam yok 
+ok   l kaybetti hatasiz []
+ok   l ruya ilk 1 saniye kilitli 
+ok   l ruya dugme ekranda, 44px, Devamdan uzak [{'x': 248.828125, 'y': 12, 'width': 165.171875, 'height': 44}, 868]
+    [2, 2, None] Seyhan Gücü 2-2 Demirçelik SK, takımın başında ben vardım. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
+ok   l ruya paylasim, reklam yok 
+ok   l ruya hatasiz []
+ok   s magaza fiyati 
+ok   s geri yukle 
+FLIX COIN
+300
+Maç kazan, kupa topla, reklam izle ya da satın al.
+REKLAM İZLE
++40
+bugün 5 hakkın var
+500
+₺29,99
+%19 fazla
+1.200
+₺59,99
+%39 fazla
+2.800
+₺119,99
+%55 fazla
+6.500
+₺249,99
+En avantajlı
+15.000
+₺499,99
+Bir sezon 600, bütün arşiv 4.500 coin. Yüzdeler en küçük pakete göre.
+Tek seferlik ödeme, abonelik yok. App Store üzerinden ödenir.
+KAPAT
+ok   s coin etiketleri gercek 
+ok   s satin alma acilir 
+ok   s coin geldi 
+ok   s kac coin eksik yaziyor 
+🔒 KİLİTLİ
+SÜPER LİG 2024-25
+Sezonun bütün gerçek sonuçları, hikaye modu ve serbest maçlar.
+FLIX COIN
+600
+Sende 100
+ARŞİV PAKETİ · 14 SEZON
+4.500
+tek tek almaktan %46 ucuz
+DİREKTÖR KULÜBÜ
+9.000 coin
+tek seferlik, her şey açık
+ŞİMDİ DEĞİL
+ok   s magaza hatasiz []
+ok   s urunsuz: paket yok, aciklama var FLIX COIN
+300
+Maç kazan, kupa topla ya da reklam izle.
+REKLAM İZLE
++40
+bugün 5 hakkın var
+Coin paketleri şu an satışta değil. Bütün sezonlar ve maçlar oynayarak kazandığın coinle açılır.
+KAPAT
+ok   s urunsuz magazada bos fiyat yok 
+ok   s play hatasiz []
+ok   m magaza fiyati 
+ok   m geri yukle 
+FLIX COIN
+300
+Maç kazan, kupa topla, reklam izle ya da satın al.
+REKLAM İZLE
++40
+bugün 5 hakkın var
+500
+₺29,99
+%19 fazla
+1.200
+₺59,99
+%39 fazla
+2.800
+₺119,99
+%55 fazla
+6.500
+₺249,99
+En avantajlı
+15.000
+₺499,99
+Bir sezon 600, bütün arşiv 4.500 coin. Yüzdeler en küçük pakete göre.
+Tek seferlik ödeme, abonelik yok. App Store üzerinden ödenir.
+KAPAT
+ok   m coin etiketleri gercek 
+ok   m satin alma acilir 
+ok   m coin geldi 
+ok   m kac coin eksik yaziyor 
+🔒 KİLİTLİ
+SÜPER LİG 2024-25
+Sezonun bütün gerçek sonuçları, hikaye modu ve serbest maçlar.
+FLIX COIN
+600
+Sende 100
+ARŞİV PAKETİ · 14 SEZON
+4.500
+tek tek almaktan %46 ucuz
+DİREKTÖR KULÜBÜ
+9.000 coin
+tek seferlik, her şey açık
+ŞİMDİ DEĞİL
+ok   m magaza hatasiz []
+ok   m urunsuz: paket yok, aciklama var FLIX COIN
+300
+Maç kazan, kupa topla ya da reklam izle.
+REKLAM İZLE
++40
+bugün 5 hakkın var
+Coin paketleri şu an satışta değil. Bütün sezonlar ve maçlar oynayarak kazandığın coinle açılır.
+KAPAT
+ok   m urunsuz magazada bos fiyat yok 
+ok   m play hatasiz []
+ok   web: kart iniyor 
+ok   web hatasiz []
+
+67 ok, 0 FAIL
