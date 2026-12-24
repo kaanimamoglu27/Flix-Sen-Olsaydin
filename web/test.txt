@@ -1,0 +1,6 @@
+FAIL s ilk acilista anlatim 
+ok   s ana ekrana gelir 
+ok   s acilis hatasiz []
+FAIL m ilk acilista anlatim 
+ok   m ana ekrana gelir 
+ok   m acilis hatasiz []
