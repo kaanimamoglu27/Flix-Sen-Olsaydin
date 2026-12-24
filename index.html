@@ -1214,7 +1214,7 @@ svg.mgr .mh{fill:var(--yellow);} svg.mgr .ma{fill:#7d93ff;} svg.mgr .mg{font-siz
 .cpack.best>b,.cpack.best>em,.plan.best>b,.plan.best>em,.plan.best>small{color:#15215c!important;opacity:1!important;}
 .cpack>em{opacity:1!important;font-weight:800!important;}
 #app .plan.wide[data-a],#app .plan.wide[data-k]{flex-wrap:wrap;}#app .plan.wide[data-a]>small,#app .plan.wide[data-k]>small{flex:1 0 100%;}#app .plan.wide>em{white-space:nowrap;}
-#shArch>i{white-space:nowrap;}
+#shArch>i{white-space:nowrap;}#shArch>i .coin{display:inline-block!important;}
 #app .toast.long{box-sizing:border-box;width:86%;max-width:420px;font-size:26px;padding:10px 16px;animation-name:toastl;}
 @keyframes toastl{0%{opacity:0;transform:translate(-50%,-30%);}8%,88%{opacity:1;transform:translate(-50%,-50%);}100%{opacity:0;transform:translate(-50%,-50%);}}
 </style>
@@ -4341,7 +4341,7 @@ function finalReal(L){
    </div>
    <div class="foot"><button class="btn ghost" id="rAgain">Tekrar</button><button class="btn" id="rNext">Maçlar</button></div>`;
   lockRes(); $('#rNext').onclick=()=>{beep(520);realList();}; $('#rAgain').onclick=()=>{beep(520);playReal(sc,you);};
-  { const D=L.decs.slice().sort((a,b)=>b.pts-a.pts)[0], S=M.sides[you]; dareReady({M,you,real:sc.ft,title:sc.sub,key:D&&{m:D.t,t:D.mine.map(a=>actText(S,a)).filter(Boolean).join(', ')||'Kadroya dokunmadım',pts:D.pts}}); }
+  { const D=L.decs.slice().sort((a,b)=>b.pts-a.pts)[0], S=M.sides[you]; dareReady({M,you,real:sc.ft,title:sc.sub,key:D&&{m:D.t,t:D.mine.map(a=>a.k==='tac'?`${TAC[a.v].n} oynattım`:actText(S,a)).filter(Boolean).join(', ')||'Kadroya dokunmadım',pts:D.pts}}); }
   whistle(); if(better)setTimeout(()=>toast(mp>rp?'Tarih değişti':'Hocadan iyi'),300);
   if(RACE)raceResult(L,{my,mp,gd:gd(my),total,verdict});
 }
