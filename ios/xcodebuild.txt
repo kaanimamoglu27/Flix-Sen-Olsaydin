@@ -1,17 +1,17 @@
-Ignoring --strip-bitcode because --sign was not passed
+2026-12-24 13:36:48.839 appintentsmetadataprocessor[4803:19027] Starting App Intents metadata extraction
+2026-12-24 13:36:48.852 appintentsmetadataprocessor[4803:19027] warning: Metadata extraction skipped, no AppIntents.framework dependency found
 
-ExtractAppIntentsMetadata (in target 'App' from project 'App')
+CopySwiftLibs /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
     cd /Users/runner/work/Flix-Sen-Olsaydin/Flix-Sen-Olsaydin/app/ios/App
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name App --sdk-root /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk --xcode-version 27C47 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.flixtoys.director --output /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app --target-triple arm64-apple-ios15.0-simulator --target-triple x86_64-apple-ios15.0-simulator --binary-file /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/App --dependency-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/arm64/App_dependency_info.dat --dependency-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/x86_64/App_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList --source-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/x86_64/App.SwiftFileList --metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/App.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/App.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/Objects-normal/x86_64/App.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
-2026-12-24 10:03:42.434 appintentsmetadataprocessor[4792:19128] Starting App Intents metadata extraction
-2026-12-24 10:03:42.442 appintentsmetadataprocessor[4792:19128] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/App --scan-folder /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/Frameworks --scan-folder /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/PlugIns --scan-folder /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/SystemExtensions --scan-folder /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/Extensions --scan-folder /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/Pods_App.framework --platform iphonesimulator --toolchain /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
 
 AppIntentsSSUTraining (in target 'App' from project 'App')
     cd /Users/runner/work/Flix-Sen-Olsaydin/Flix-Sen-Olsaydin/app/ios/App
     /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/Info.plist --temp-dir-path /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/ssu --bundle-id com.flixtoys.director --product-path /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app --extracted-metadata-path /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/App.DependencyMetadataFileList --source-file /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/Info.plist --archive-ssu-assets
-2026-12-24 10:03:42.492 appintentsnltrainingprocessor[4793:19131] Parsing options for appintentsnltrainingprocessor
-2026-12-24 10:03:42.493 appintentsnltrainingprocessor[4793:19131] Starting AppIntents SSU YAML Generation
-2026-12-24 10:03:42.494 appintentsnltrainingprocessor[4793:19131] No AppShortcuts found - Skipping.
+2026-12-24 13:36:48.888 appintentsnltrainingprocessor[4804:19028] Parsing options for appintentsnltrainingprocessor
+2026-12-24 13:36:48.889 appintentsnltrainingprocessor[4804:19028] Starting AppIntents SSU YAML Generation
+2026-12-24 13:36:48.889 appintentsnltrainingprocessor[4804:19028] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
     cd /Users/runner/work/Flix-Sen-Olsaydin/Flix-Sen-Olsaydin/app/ios/App
@@ -25,9 +25,9 @@ Touch /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app
     cd /Users/runner/work/Flix-Sen-Olsaydin/Flix-Sen-Olsaydin/app/ios/App
     /usr/bin/touch -c /Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app
 
-PruneExplicitPrecompiledModules /Users/runner/work/_temp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
-
 PruneExplicitPrecompiledModules /Users/runner/work/_temp/dd/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
 
 PruneExplicitPrecompiledModules /Users/runner/work/_temp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
 
