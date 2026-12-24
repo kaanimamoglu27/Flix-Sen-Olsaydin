@@ -1210,6 +1210,13 @@ svg.mgr .mh{fill:var(--yellow);} svg.mgr .ma{fill:#7d93ff;} svg.mgr .mg{font-siz
 .pcbub.co{background:var(--yellow)!important;}
 /* v30 hızlı oyna menüsü */
 .qsl{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+/* sarı "en avantajlı" kartlarda beyaz yazı okunmuyordu; geniş kartların açıklaması alta iner; uzun uyarı ekrana sığar */
+.cpack.best>b,.cpack.best>em,.plan.best>b,.plan.best>em,.plan.best>small{color:#15215c!important;opacity:1!important;}
+.cpack>em{opacity:1!important;font-weight:800!important;}
+#app .plan.wide[data-a],#app .plan.wide[data-k]{flex-wrap:wrap;}#app .plan.wide[data-a]>small,#app .plan.wide[data-k]>small{flex:1 0 100%;}#app .plan.wide>em{white-space:nowrap;}
+#shArch>i{white-space:nowrap;}
+#app .toast.long{box-sizing:border-box;width:86%;max-width:420px;font-size:26px;padding:10px 16px;animation-name:toastl;}
+@keyframes toastl{0%{opacity:0;transform:translate(-50%,-30%);}8%,88%{opacity:1;transform:translate(-50%,-50%);}100%{opacity:0;transform:translate(-50%,-50%);}}
 </style>
 
 <div id="app">
@@ -3071,11 +3078,13 @@ function unlockSheet({title,desc,coin,tl,onDone,club=true,extra=''}){
 }
 function seasonUnlock(k,done){
   const sh=unlockSheet({title:`Süper Lig ${SEASONS[k].label}`,desc:'Sezonun bütün gerçek sonuçları, hikaye modu ve serbest maçlar.',coin:CPRICE.season,tl:TPRICE.season,onDone:()=>{ ENT.seasons=ENT.seasons||{}; ENT.seasons[k]=true; done&&done(); },
-    extra:`<button class="card plan wide" data-a><b>Arşiv paketi · ${SEASON_KEYS.filter(x=>!FREE_SEASONS.includes(x)).length} sezon</b><em style="font-size:24px;white-space:nowrap">${coinTxt(CPRICE.arch)}</em><small>${TPRICE.arch}${archSave()}</small></button>`});
+    extra:`<button class="card plan wide" data-a><b>Arşiv paketi · ${SEASON_KEYS.filter(x=>!FREE_SEASONS.includes(x)).length} sezon</b><em style="font-size:24px;white-space:nowrap">${coinTxt(CPRICE.arch)}</em><small>${[tlOnly(TPRICE.arch),archSave()].filter(Boolean).join(' · ')}</small></button>`});
   sh.querySelector('[data-a]').onclick=()=>{ sh.remove(); archUnlock(done); };
 }
 /* tek tek almaya göre: sadece hâlâ kilitli sezonlar sayılır */
-function archSave(){ const n=SEASON_KEYS.filter(x=>!ownSeason(x)).length, p=Math.floor(100-CPRICE.arch/(n*CPRICE.season)*100); return n&&p>=10?`<br>tek tek almaktan %${p} ucuz`:''; }
+function archSave(){ const n=SEASON_KEYS.filter(x=>!ownSeason(x)).length, p=Math.floor(100-CPRICE.arch/(n*CPRICE.season)*100); return n&&p>=10?`tek tek almaktan %${p} ucuz`:''; }
+/* uygulamada bu fiyat da coin olarak yazar: aynı sayı iki kez görünmesin */
+const tlOnly=t=>/TL/.test(t)?t:'';
 function archUnlock(done){ unlockSheet({title:'Süper Lig arşiv paketi',desc:"2010-11'den bugüne bütün Süper Lig sezonları.",coin:CPRICE.arch,tl:TPRICE.arch,onDone:()=>{ ENT.arch=true; done&&done(); }}); }
 /* coin mağazası */
 function adLeft(){ const t=new Date().toDateString(), a=store.get('fdAdDay',{d:t,n:0}); return a.d===t?5-a.n:5; }
@@ -4526,7 +4535,7 @@ function shopScreen(){
     return `<button class="card sitem ${own?'own':''}" data-k="${k}" data-v="${v}"><span class="sf">${coachSVG({...COACH,[k]:v},'happy')}</span><b>${n}</b><small>${own?'Sende':pr==='flix'?'Flix kodu ile':pr}</small></button>`; };
   B.innerHTML=`<div class="cbal"><span class="ccount">${coinTxt(coins())}</span><button class="btn" id="shCoin"><span lang="en">Coin</span> al</button></div>
     <div class="sec"><span class="lbl">Süper Lig sezonları</span><span class="note">2025-26 ve 2023-24 açık</span></div>
-    <button class="card trf" id="shArch"><div><b>Arşiv paketi</b><span>2010'dan bugüne ${SEASON_KEYS.filter(x=>!FREE_SEASONS.includes(x)).length} sezon</span></div><i>${ENT.arch||ENT.club?'Sende':`${coinTxt(CPRICE.arch)}<br><small>${TPRICE.arch}</small>`}</i></button>
+    <button class="card trf" id="shArch"><div><b>Arşiv paketi</b><span>2010'dan bugüne ${SEASON_KEYS.filter(x=>!FREE_SEASONS.includes(x)).length} sezon</span></div><i>${ENT.arch||ENT.club?'Sende':`${coinTxt(CPRICE.arch)}${tlOnly(TPRICE.arch)?`<br><small>${TPRICE.arch}</small>`:''}`}</i></button>
     <div class="sgrid sea">${SEASON_KEYS.filter(k=>!FREE_SEASONS.includes(k)).map(k=>`<button class="card sseas ${ownSeason(k)?'own':''}" data-se="${k}"><b>${SEASONS[k].label}</b><small>${ownSeason(k)?'Sende':coinTxt(CPRICE.season)}</small></button>`).join('')}</div>
     <div class="sec"><span class="lbl">Üyelik</span></div>
     <button class="card clubc" id="shClub"><span class="lbl">Direktör Kulübü</span><b class="disp">${ENT.club?'Üyesin':'Hepsini aç'}</b><small>Bütün efsane maçlar, hikayenin tamamı, her hafta yeni maçlar, bütün kıyafetler</small><em>${ENT.club?'Aktif':PRICE.clubM+' / ay · '+PRICE.clubY+' / yıl'}</em></button>
