@@ -4311,7 +4311,7 @@ function finalReal(L){
    </div>
    <div class="foot"><button class="btn ghost" id="rAgain">Tekrar</button><button class="btn" id="rNext">Maçlar</button></div>`;
   lockRes(); $('#rNext').onclick=()=>{beep(520);realList();}; $('#rAgain').onclick=()=>{beep(520);playReal(sc,you);};
-  { const D=L.decs.slice().sort((a,b)=>b.pts-a.pts)[0], S=M.sides[you]; dareReady({M,you,real:sc.ft,title:sc.sub,key:D&&{m:D.t,t:D.mine.map(a=>a.k==='tac'?`${TAC[a.v].n} oynattım`:actText(S,a)).filter(Boolean).join(', ')||'Kadroya dokunmadım',pts:D.pts}}); }
+  { const D=L.decs.slice().sort((a,b)=>b.pts-a.pts)[0], S=M.sides[you]; dareReady({M,you,real:sc.ft,title:sc.sub,key:D&&{m:D.t,t:D.mine.map(a=>a.k==='tac'?{'-2':'Otobüsü çektim','-1':'Takımı kapattım','0':'Dengeli oynattım','1':'Hücuma çıktım','2':'Tam yüklendim'}[a.v]:actText(S,a)).filter(Boolean).join(', ')||'Kadroya dokunmadım',pts:D.pts}}); }
   whistle(); if(better)setTimeout(()=>toast(mp>rp?'Tarih değişti':'Hocadan iyi'),300);
   if(RACE)raceResult(L,{my,mp,gd:gd(my),total,verdict});
 }
