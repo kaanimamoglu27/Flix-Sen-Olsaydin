@@ -1,0 +1,43 @@
+12-24 08:37:43.337  2249  2249 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:37:43.359  2249  2249 I AndroidRuntime: Using default boot image
+12-24 08:37:43.359  2249  2249 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:37:43.773  2249  2249 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-24 08:37:44.246  2249  2249 I AndroidRuntime: VM exiting with result code 0.
+12-24 08:37:47.478  2331  2331 D Capacitor: Starting BridgeActivity
+12-24 08:37:47.505  2331  2331 D Capacitor: Registering plugin instance: CapacitorCookies
+12-24 08:37:47.509  2331  2331 D Capacitor: Registering plugin instance: WebView
+12-24 08:37:47.512  2331  2331 D Capacitor: Registering plugin instance: CapacitorHttp
+12-24 08:37:47.514  2331  2331 D Capacitor: Registering plugin instance: SystemBars
+12-24 08:37:47.516  2331  2331 D Capacitor: Registering plugin instance: AdMob
+12-24 08:37:47.571  2331  2331 D Capacitor: Registering plugin instance: InAppReview
+12-24 08:37:47.582  2331  2331 D Capacitor: Registering plugin instance: Filesystem
+12-24 08:37:47.586  2331  2331 D Capacitor: Registering plugin instance: Haptics
+12-24 08:37:47.592  2331  2331 D Capacitor: Registering plugin instance: Share
+12-24 08:37:47.789  2331  2331 D Capacitor: Registering plugin instance: StatusBar
+12-24 08:37:47.802  2331  2331 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarOverlayChanged
+12-24 08:37:47.802  2331  2331 D Capacitor/StatusBarPlugin: No listeners found for event statusBarOverlayChanged
+12-24 08:37:47.809  2331  2331 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarOverlayChanged
+12-24 08:37:47.809  2331  2331 D Capacitor/StatusBarPlugin: No listeners found for event statusBarOverlayChanged
+12-24 08:37:48.418  2331  2331 D Capacitor: App started
+12-24 08:37:48.438  2331  2331 D Capacitor: App resumed
+12-24 08:37:51.815  2331  2331 I Capacitor/Console: File:  - Line 2785 - Msg: onscript loading complete
+12-24 08:37:51.816  2331  2331 I Capacitor/Console: File:  - Line 5880 - Msg: Create CdvPurchase...
+12-24 08:37:51.816  2331  2331 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-24 08:37:51.880  2331  2331 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 103402981, pluginId: StatusBar, methodName: hide
+12-24 08:37:51.880  2331  2331 V Capacitor: callback: 103402981, pluginId: StatusBar, methodName: hide, methodData: {}
+12-24 08:37:51.958  2331  2331 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarVisibilityChanged
+12-24 08:37:51.958  2331  2331 D Capacitor/StatusBarPlugin: No listeners found for event statusBarVisibilityChanged
+12-24 08:37:52.022  2331  2331 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-24 08:37:55.679  2331  2331 V Capacitor/Plugin: To native (Cordova plugin): callbackId: InAppBillingPlugin149846544, service: InAppBillingPlugin, action: setListener, actionArgs: []
+12-24 08:37:55.742  2331  2331 V Capacitor/Plugin: To native (Cordova plugin): callbackId: InAppBillingPlugin149846545, service: InAppBillingPlugin, action: init, actionArgs: []
+12-24 08:37:59.828  2331  2331 W Capacitor/Console: File: https://localhost/native-bridge.js - Line 68 - Msg: store error [object Object]
+12-24 08:38:27.272  2331  2853 I CapacitorCookies: Getting cookies at: 'https://firebaselogging.googleapis.com/v0cc/log/batch?format=json_proto3'
+12-24 08:38:27.643  2331  2331 I Capacitor/Console: File: https://localhost/ - Line 4999 - Msg: TEST share button
+12-24 08:38:31.074  2331  2331 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-24 08:38:31.111  2331  2331 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 103402982, pluginId: Filesystem, methodName: writeFile
+12-24 08:38:31.266  2331  2331 V Capacitor: callback: 103402982, pluginId: Filesystem, methodName: writeFile, methodData: {"path":"flix-director.png","data":"iVBORw0KGgoAAAANSUhEUgAABDgAAAVGCAYAAAB7TwuKAAAAAXNSR0IArs4c6QAAIABJREFUeF7snQeYE1XXx0+ynd57Z6mCIIr6olgAFRs2bKg0pUgVpUmTpiKI0pUiCjZUBFRQBBUVFQ
+12-24 08:38:31.523  2331  2331 I Capacitor/Console: File:  - Line 333 - Msg: {"uri":"file:///data/user/0/com.flixtoys.director/cache/flix-director.png"}
+12-24 08:38:31.523  2331  2331 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-24 08:38:31.524  2331  2331 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 103402983, pluginId: Share, methodName: share
+12-24 08:38:31.524  2331  2331 V Capacitor: callback: 103402983, pluginId: Share, methodName: share, methodData: {"title":"Flix Director","text":"Aslanspor 2-2 Kanarya SK, takımın başında ben vardım. Gerçekte 0-1 bitmişti. Sen olsaydın ne yapardın? https:\/\/www.flixgamestudios.com\/indir\/director\
+12-24 08:38:31.771  2331  2331 D Capacitor: App paused
