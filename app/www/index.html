@@ -1994,7 +1994,7 @@ function dareDraw(){
   fitF(c,'SEN OLSAYDIN NE YAPARDIN?',900,96,980); T('SEN OLSAYDIN NE YAPARDIN?',545,1197,NAVY,'center'); T('SEN OLSAYDIN NE YAPARDIN?',540,1191,YEL,'center');
   /* alt şerit */
   c.fillStyle=NAVY; c.fillRect(0,1242,1080,8); c.fillStyle=PAP; c.fillRect(0,1250,1080,100); fitF(c,'FLIX DIRECTOR',900,66,420); T('FLIX DIRECTOR',50,1322,RED); const nx=50+c.measureText('FLIX DIRECTOR').width+30;
-  c.font='600 30px Rubik,sans-serif'; const ln='App Store ve Google Play\'de ücretsiz', lw=c.measureText(ln).width; if(lw>1030-nx)c.font=`600 ${Math.floor(30*(1030-nx)/lw)}px Rubik,sans-serif`; T(ln,1030,1312,NAVY,'right');
+  c.font='600 30px Rubik,sans-serif'; const ln='Ücretsiz oyna · flixgamestudios.com', lw=c.measureText(ln).width; if(lw>1030-nx)c.font=`600 ${Math.floor(30*(1030-nx)/lw)}px Rubik,sans-serif`; T(ln,1030,1312,NAVY,'right');
   const sc=x=>x.join('-');
   return {cv,text:`${cname(K.h)} ${sc(K.my)} ${cname(K.a)}, takımın başında ben vardım.${K.real?` Gerçekte ${sc(K.real)} bitmişti.`:''} Sen olsaydın ne yapardın?`};
 }
