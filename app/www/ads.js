@@ -208,12 +208,10 @@
   };
 })();
 
-/* ---- Flix growth: App Store rating prompt and a card with the other Flix games ----
-   Lives in this file because every Flix game already loads ads.js. Both ride on FlixAds.showInterstitial(),
-   which the game calls between rounds, so neither can interrupt play:
-     - rating: the system prompt (plugin @capacitor-community/in-app-review), from the 2nd session and the 3rd break on,
-       at most 3 times and never twice within 60 days. The break that asks shows no ad.
-     - other games: one card per session at most, never two days in a row, not for players who bought "No Ads".
+/* ---- Flix growth: a card with the other Flix games ----
+   Lives in this file because every Flix game already loads ads.js. It rides on FlixAds.showInterstitial(),
+   which the game calls between rounds, so it cannot interrupt play. (The rating prompt is in flix-review.js.)
+     - other games: from the 2nd session and the 3rd break on, one card per session at most, never two days in a row, not for players who bought "No Ads".
    FlixAds.showMoreGames() opens the card from a menu button. State: localStorage 'flix_growth_v1'. Never throws. */
 (function () {
   const FA = window.FlixAds, Cap = window.Capacitor;
@@ -280,16 +278,11 @@
     });
   }
 
-  // called at every break between rounds; resolves 'review', 'promo' or null (then the normal interstitial runs)
+  // called at every break between rounds; resolves 'promo' or null (then the normal interstitial runs)
   async function atBreak() {
     S.breaks++; save();
-    const now = Date.now(), R = Cap.Plugins && Cap.Plugins.InAppReview;
+    const now = Date.now();
     if (S.sessions < 2 || S.breaks < 3) return null;
-    if (R && S.askN < 3 && now - S.askAt > 60 * DAY) {
-      S.askN++; S.askAt = now; save();
-      try { await R.requestReview(); } catch (e) { console.warn('review', e && e.message); }
-      return 'review';
-    }
     if (!removed && !promoShown && now - S.promoAt > DAY && others().length) {
       promoShown = true; S.promoAt = now; save();
       await showCard(); return 'promo';

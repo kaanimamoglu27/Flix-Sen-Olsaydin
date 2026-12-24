@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """Builds app/www/index.html (Flix Director iOS app) from the web game ../index.html and adds the app-only scripts (app/native/):
 head:  flix-net.js (online duels without claude.ai: window.claude.use shim, must run before the game), ads-config.js + ads.js
-       (AdMob, window.FlixAds), native-bridge.js (App Store purchases, window.FlixNative)
+       (AdMob, window.FlixAds), native-bridge.js (App Store purchases, window.FlixNative), flix-review.js (rating prompt)
 end:   director-native.js (real ads / purchases in place of the demo ones), flix-privacy.js ("Gizlilik Seçenekleri" button)
 It also swaps the texts that only make sense on the web (demo notes, "open from the Claude artifact link").
 Fails loudly if a text it expects is gone, so a game update cannot silently ship a demo note. Usage: python3 tools/build_www.py"""
-import pathlib, shutil, sys
+import json, os, pathlib, re, shutil, sys
+# rating prompt (native/flix-review.js) asks once per app version: the version comes from env APP_VERSION or, in a GitHub Actions
+# run started by hand, from its "version" input; empty in a local build (the other limits still apply)
+def review_tag():
+    v, ev = os.environ.get('APP_VERSION') or '', os.environ.get('GITHUB_EVENT_PATH') or ''
+    if not v and os.path.isfile(ev):
+        v = (json.load(open(ev, encoding='utf-8')).get('inputs') or {}).get('version') or ''
+    return '<script src="flix-review.js" data-version="%s"></script>' % re.sub(r'[^0-9A-Za-z.]', '', v)
 app = pathlib.Path(__file__).resolve().parent.parent
 src = app.parent / 'index.html'
 www = app / 'www'
@@ -55,12 +62,12 @@ s = s.replace(_th, "const TH_URLS=['three.min.js','https://cdnjs")
 shutil.rmtree(www / 'fonts', ignore_errors=True); shutil.copytree(app / 'native' / 'fonts', www / 'fonts')
 shutil.copy(app / 'native' / 'three.min.js', www / 'three.min.js')
 if 'fonts.googleapis.com' in s: sys.exit('build_www: Google Fonts still referenced')
-HEAD = ['flix-net.js', 'ads-config.js', 'ads.js', 'native-bridge.js']
+HEAD = ['flix-net.js', 'ads-config.js', 'ads.js', 'native-bridge.js', 'flix-review.js']
 END = ['director-native.js', 'flix-privacy.js']
 for f in HEAD + END: shutil.copy(app / 'native' / f, www / f)
 i = s.find('<script')
 if i < 0: sys.exit('build_www: no <script> in index.html')
-s = s[:i] + ''.join('<script src="%s"></script>' % f for f in HEAD) + s[i:]
+s = s[:i] + ''.join(review_tag() if f == 'flix-review.js' else '<script src="%s"></script>' % f for f in HEAD) + s[i:]
 j = s.rfind('</body>')
 if j < 0: sys.exit('build_www: no </body>')
 s = s[:j] + ''.join('<script src="%s"></script>' % f for f in END) + s[j:]

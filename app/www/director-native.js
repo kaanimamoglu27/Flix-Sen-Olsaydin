@@ -161,6 +161,15 @@
   window.rewardAd = function (cb, fail) { if (ENT.club) { cb(); return; } window.adShow(cb, true, fail); };
   if (ENT.club && window.FlixAds) window.FlixAds.setAdsRemoved(true);
 
+  // ---------- rating prompt (flix-review.js): a finished match (any score) whose result screen stays open ----------
+  var showResult = window.resultScreen;
+  if (window.FlixReview && typeof showResult === 'function') window.resultScreen = function () {
+    var r = showResult.apply(this, arguments);
+    window.FlixReview.roundFinished();
+    window.FlixReview.maybeAsk(function () { return !$('#result').hidden && !document.querySelector('.sheet'); });
+    return r;
+  };
+
   // TL buttons in the unlock sheet buy the same thing with coins here, so only the coin button is shown
   var css = document.createElement('style');
   css.textContent = '.ulk [data-t]{display:none!important}.ulk{grid-template-columns:1fr!important}';
