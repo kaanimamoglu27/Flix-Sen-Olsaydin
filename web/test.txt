@@ -4,9 +4,9 @@ ok   s acilis hatasiz []
 ok   m ilk acilista anlatim 
 ok   m ana ekrana gelir 
 ok   m acilis hatasiz []
-ok   gercek mac sonuna kadar oynandi 21
-    SÜPER LİG · 21 ARALIK PZT | ARKADAŞINA SOR | FIRTINA FK | GERÇEK SKOR | 0-1 | ŞİMŞEKSPOR | SONUCU DEĞİŞTİRDİN | 65' O. Tufen (FRT) | SEN | GERÇEK HOCA | Skor | 1-0 | 0-1 | Kazanma ihtimali | %26 | %33 | Oyuncu değişikliği | 0 | 5 | Sen ayrıca 4 kez taktik değiştirdin. | KARAR KARAR | DK | SEN | HOCA | ETKİ | 30' | Hücum | ▲Eskihellec ▼Lopas Cabr. | ▲Djo 
-    Fırtına FK 1-0 Şimşekspor, takımın başında ben vardım. Gerçekte 0-1 bitmişti. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
+ok   gercek mac sonuna kadar oynandi 28
+    SÜPER LİG · 21 ARALIK PZT | ARKADAŞINA SOR | FIRTINA FK | GERÇEK SKOR | 0-1 | ŞİMŞEKSPOR | SONUCU DEĞİŞTİRDİN | 37' W. Pine (FRT) · 37' T. Bingül (ŞİM) · 48' U. Kaen Yildez (ŞİM) · 72' A. Habesoglo (FRT) | SEN | GERÇEK HOCA | Skor | 2-2 | 0-1 | Kazanma ihtimali | %26 | %31 | Oyuncu değişikliği | 0 | 5 | Sen ayrıca 3 kez taktik değiştird
+    Fırtına FK 2-2 Şimşekspor, takımın başında ben vardım. Gerçekte 0-1 bitmişti. Sen olsaydın ne yapardın? https://www.flixgamestudios.com/indir/director/
 ok   gercek mac hatasiz []
 ok   s kazandi ilk 1 saniye kilitli 
 ok   s kazandi dugme ekranda, 44px, Devamdan uzak [{'x': 138.828125, 'y': 12, 'width': 165.171875, 'height': 44}, 504]
