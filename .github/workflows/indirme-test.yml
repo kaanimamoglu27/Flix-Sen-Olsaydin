@@ -1,0 +1,80 @@
+# Yalnızca deneme: guncelleme-indirme dalındaki oyunu tarayıcıda, iPhone simülatöründe ve Android öykünücüsünde açar. Hiçbir mağazaya bir şey göndermez.
+name: Indirme test
+on:
+  push:
+    branches: ['guncelleme-indirme-test']
+permissions:
+  contents: write
+concurrency:
+  group: indirme-test
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q fonts-noto-core fonts-noto-color-emoji >/dev/null; pip install -q playwright pillow
+      - run: mkdir -p out; set +e; python3 app/tools/build_www.py; for t in app/tools/test_*.js; do node $t; done > out/unit.txt 2>&1; python3 -u indirme-test/test.py out > out/test.txt 2>&1; tail -60 out/test.txt; true
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash indirme-test/save_results.sh web "out"
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          X=$(ls -d /Applications/Xcode_27*.app | grep -viE 'beta|release_candidate|_rc' | sort -V | tail -1); sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+      - name: Build
+        run: |
+          set -eo pipefail; mkdir -p "$RUNNER_TEMP/out"; cd app; npm ci; npx cap add ios --packagemanager CocoaPods
+          python3 tools/build_www.py; python3 tools/ios_admob.py; python3 tools/ads_audit.py | tee "$RUNNER_TEMP/out/ads_audit.txt"
+          python3 ../indirme-test/prep_native.py ios/App/App/public ../indirme-test/native.js
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -n 40 | tee "$RUNNER_TEMP/out/xcodebuild.txt"
+          APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app | head -1); echo "APP=$APP" >> $GITHUB_ENV
+          ls "$APP" "$APP"/*.lproj | tee "$RUNNER_TEMP/out/app.txt"; plutil -p "$APP/Info.plist" > "$RUNNER_TEMP/out/info.txt"; plutil -p "$APP/PrivacyInfo.xcprivacy" >> "$RUNNER_TEMP/out/info.txt"
+      - name: Simulator
+        run: |
+          set +e; OUT="$RUNNER_TEMP/out"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;j=json.load(sys.stdin);c=[(r,d['name'],d['udid']) for r,ds in j['devices'].items() for d in ds if __import__('re').fullmatch(r'iPhone \d+( Pro)?',d['name'])];c.sort();print(c[-1][2])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" "$APP"
+          xcrun simctl spawn "$UDID" log stream --level debug --style compact --predicate 'process == "App"' > "$OUT/console.log" 2>&1 & LP=$!
+          xcrun simctl launch "$UDID" com.flixtoys.director > "$OUT/launch.txt" 2>&1; for i in 1 2 3 4; do sleep 15; xcrun simctl io "$UDID" screenshot "$HOME/sim-$i.png" >> "$OUT/shot.txt" 2>&1 || xcrun simctl io "$UDID" screenshot --type=jpeg "$HOME/sim-$i.jpg" >> "$OUT/shot.txt" 2>&1; done; ls -la "$HOME"/sim-* >> "$OUT/shot.txt" 2>&1; cp "$HOME"/sim-* "$OUT/"
+          xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running.txt"; kill $LP; grep -v CFBundle "$OUT/console.log" | grep -E '⚡️|TEST|UIActivityViewController|Filesystem|InAppReview|rror' | cut -c1-400 | head -200 > "$OUT/console_filtered.txt"; rm "$OUT/console.log"; true
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash indirme-test/save_results.sh ios "$RUNNER_TEMP/out"
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: 21}
+      - run: |
+          set -eo pipefail; mkdir -p out; pip install -q pillow; cd app; npm ci --no-audit --no-fund; export APP_VERSION=1.5 BUILD_NUMBER=1; python3 tools/build_www.py; grep ANDROID www/ads-config.js | tee ../out/ads.txt
+          [ -d node_modules/@capacitor/android ] || npm install --no-save --no-audit --no-fund "@capacitor/android@$(node -p "require('@capacitor/core/package.json').version")"
+          npx cap add android; python3 tools/android_setup.py | tee ../out/android_setup.txt; python3 ../indirme-test/prep_native.py android/app/src/main/assets/public ../indirme-test/native.js
+          cd android; ./gradlew -q assembleDebug 2>&1 | tail -30; ls -la app/build/outputs/apk/debug | tee ../../out/apk.txt
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        timeout-minutes: 16
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash indirme-test/android_share.sh com.flixtoys.director out
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash indirme-test/save_results.sh android "out"
+
