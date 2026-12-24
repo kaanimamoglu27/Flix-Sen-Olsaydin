@@ -36,15 +36,18 @@
     var cs = document.getElementById('coach');
     if (cs && !cs.hidden && typeof coachScreen === 'function') coachScreen(($('#coachTitle') || {}).textContent === 'Hocanı yarat');
   } catch (e) { console.warn('director coach prices', e); }
-  // store prices (localized, from Apple) for the real products once the store has loaded. Until then "…", never the
-  // game's built-in TL prices (they are web demo labels and would be wrong in other countries / after a price change).
-  COINPK.forEach(function (p) { p[1] = '…'; }); PRICE.start = '…';
+  // store prices (localized) for the real products once the store has loaded. A product without a store price is not shown at all
+  // (Google Play has no products yet), never the game's built-in TL prices (they are web demo labels).
+  var STORE = Cap.getPlatform() === 'ios' ? 'App Store' : 'Google Play';
+  COINPK.forEach(function (p) { p[1] = null; p[2] = 0; }); PRICE.start = null;
+  var selling = function () { return !!PRICE.start || COINPK.some(function (p) { return p[1]; }); };
   function syncStorePrices() {
     var N = window.FlixNative; if (!N || !N.price) return;
-    COIN_IDS.forEach(function (id, i) { var p = N.price(id); if (p && COINPK[i]) COINPK[i][1] = p; });
+    var was = selling();
+    COIN_IDS.forEach(function (id, i) { var p = N.price(id); if (p && COINPK[i]) { COINPK[i][1] = p; COINPK[i][2] = N.amount ? N.amount(id) : 0; } });
     var s = N.price(STARTER_ID); if (s) PRICE.start = s;
-    // refresh what is on screen: the open Flix Coin sheet and the shop
-    document.querySelectorAll('.cpack[data-i]').forEach(function (b) { var e = b.querySelector('em'), pk = COINPK[+b.dataset.i]; if (e && pk) e.textContent = pk[1]; });
+    // refresh what is on screen: an open Flix Coin sheet that was drawn before the prices came, and the shop
+    var open = document.querySelector('.sheet [data-nosell]'); if (open && !was && selling()) { open.closest('.sheet').remove(); coinShop(); }
     var sh = $('#shop'); if (sh && !sh.hidden) shopScreen();
   }
   window.addEventListener('flixprices', syncStorePrices);
@@ -67,19 +70,19 @@
   var restoring = false;
   function restorePurchases() {
     var N = window.FlixNative;
-    if (!N || !N.restore) { toast('App Store şu an açılamadı'); return; }
+    if (!N || !N.restore) { toast(STORE + ' şu an açılamadı'); return; }
     if (restoring) return; restoring = true; toast('Satın alımlar kontrol ediliyor…');
     N.restore().then(function (ids) {
       ids = ids || []; ids.forEach(function (id) { window.__dirGrant(id, null); });
       toast(ids.length ? 'Satın alımların geri yüklendi' : 'Geri yüklenecek satın alım bulunamadı');
       var sh = $('#shop'); if (sh && !sh.hidden) shopScreen();
-    }, function () { toast('App Store\'a ulaşılamadı, biraz sonra tekrar dene'); }).then(function () { restoring = false; });
+    }, function () { toast(STORE + ' açılamadı, biraz sonra tekrar dene'); }).then(function () { restoring = false; });
   }
   var gameShop = window.shopScreen;
   if (typeof gameShop === 'function') window.shopScreen = function () {
     var r = gameShop.apply(this, arguments);
     var B = $('#shopBody');
-    if (B && !B.querySelector('[data-restore]')) {
+    if (B && !B.querySelector('[data-restore]') && (selling() || STORE === 'App Store')) {
       var b = document.createElement('button'); b.className = 'btn ghost wide'; b.setAttribute('data-restore', '1');
       b.style.marginTop = '10px'; b.textContent = 'Satın alımları geri yükle'; b.onclick = restorePurchases;
       B.appendChild(b);
@@ -88,17 +91,21 @@
   };
   document.querySelectorAll('.hlegal').forEach(function (row) {
     var i = document.createElement('i'); i.textContent = '·';
+    if (STORE !== 'App Store') return;   // Google Play: in the shop, once there are products
     var b = document.createElement('button'); b.textContent = 'Satın alımları geri yükle'; b.onclick = restorePurchases;
     row.style.flexWrap = 'wrap'; row.appendChild(i); row.appendChild(b);
   });
 
+  var buying = false;
   function iap(id) {
     var N = window.FlixNative;
-    if (!N || !N.buy) { toast('App Store şu an açılamadı'); return; }
+    if (!N || !N.buy) { toast(STORE + ' şu an açılamadı'); return; }
+    if (buying) return; buying = true; toast('Ödeme ekranı açılıyor…');   // one tap, one payment sheet
     N.buy(id).then(function (r) {
+      buying = false;
       if (r === 'pending') toast('Onay bekleniyor, gelince eklenecek');
       else if (!r) toast('Satın alma tamamlanmadı');
-    }, function () { toast('Satın alma tamamlanmadı'); });
+    }, function () { buying = false; toast('Satın alma tamamlanmadı'); });
   }
 
   function coinSheet(title, cost, desc, onBuy) {
@@ -109,7 +116,7 @@
     sh.onclick = function (e) { if (e.target === sh || e.target.closest('[data-x]')) sh.remove(); };
     sh.querySelector('[data-ok]').onclick = function () {
       sh.remove();
-      if (coins() < cost) { toast('Coin yetmiyor'); coinShop(); return; }
+      if (coins() < cost) { coinShop(cost - coins()); return; }
       coinSpend(cost, function () { onBuy(); saveEnt(); toast('Açıldı'); });
     };
     $('#app').appendChild(sh);
@@ -133,12 +140,12 @@
     sh.innerHTML = '<div class="in"><h3 class="disp">Direktör Kulübü</h3>' +
       '<ul class="perks"><li>2010\'dan bugüne bütün Süper Lig sezonları</li><li>Bütün efsane maçlar ve haftanın bütün maçları</li><li>Hikaye modunun tamamı</li><li>Bütün hoca kıyafetleri</li><li>Ödüllü özellikler reklamsız, ara reklam yok</li></ul>' +
       '<div class="plans"><button class="card plan best" data-p><b>Kalıcı üyelik</b><em>' + coinTxt(CLUB_COINS) + '</em><small>tek seferlik, bu cihazda</small></button></div>' +
-      '<div class="note" style="text-align:center">Flix Coin ile açılır. Coin maç kazanarak, kupa toplayarak, reklam izleyerek ya da mağazadan alınır.</div>' +
+      '<div class="note" style="text-align:center">Flix Coin ile açılır. Coin maç kazanarak, kupa toplayarak' + (selling() ? ', reklam izleyerek ya da mağazadan alınır.' : ' ya da reklam izleyerek kazanılır.') + '</div>' +
       '<div class="foot"><span></span><button class="btn ghost" data-x>Şimdi değil</button></div></div>';
     sh.onclick = function (e) { if (e.target === sh || e.target.closest('[data-x]')) sh.remove(); };
     sh.querySelector('[data-p]').onclick = function () {
       sh.remove();
-      if (coins() < CLUB_COINS) { toast('Coin yetmiyor'); coinShop(); return; }
+      if (coins() < CLUB_COINS) { coinShop(CLUB_COINS - coins()); return; }
       coinSpend(CLUB_COINS, function () { ENT.club = true; saveEnt(); toast('Kulübe hoş geldin'); onDone && onDone(); });
     };
     $('#app').appendChild(sh);
@@ -162,13 +169,16 @@
   if (ENT.club && window.FlixAds) window.FlixAds.setAdsRemoved(true);
 
   // ---------- rating prompt (flix-review.js): a finished match (any score) whose result screen stays open ----------
-  var showResult = window.resultScreen;
-  if (window.FlixReview && typeof showResult === 'function') window.resultScreen = function () {
-    var r = showResult.apply(this, arguments);
-    window.FlixReview.roundFinished();
-    window.FlixReview.maybeAsk(function () { return !$('#result').hidden && !document.querySelector('.sheet'); });
-    return r;
-  };
+  // finalReal: the result screen of the real matches ("Hemen oyna"), the mode most players start with
+  ['resultScreen', 'finalReal'].forEach(function (name) {
+    var showResult = window[name];
+    if (window.FlixReview && typeof showResult === 'function') window[name] = function () {
+      var r = showResult.apply(this, arguments);
+      window.FlixReview.roundFinished();
+      window.FlixReview.maybeAsk(function () { return !$('#result').hidden && !document.querySelector('.sheet'); });
+      return r;
+    };
+  });
 
   // TL buttons in the unlock sheet buy the same thing with coins here, so only the coin button is shown
   var css = document.createElement('style');

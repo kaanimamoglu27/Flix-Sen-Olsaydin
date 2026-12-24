@@ -14,7 +14,7 @@ jobs:
       run:
         working-directory: app
     env:
-      APP_VERSION: '1.3.3'
+      APP_VERSION: '1.5'
       BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
@@ -40,7 +40,7 @@ jobs:
           set -e
           F=$(ls android/app/build/outputs/bundle/release/*.aab | head -1)
           D=$RUNNER_TEMP/out; mkdir -p $D; cp "$F" $D/unsigned.aab
-          echo "version 1.3.3 code $BUILD_NUMBER commit $GITHUB_SHA" > $D/INFO.txt
+          echo "version 1.5 code $BUILD_NUMBER commit $GITHUB_SHA" > $D/INFO.txt
           cd $D && git init -q && git checkout -q -b play-bundle && git add . \
-            && git -c user.name=flix-bot -c user.email=bot@flixtoysofficial.com commit -qm "Unsigned Google Play bundle 1.3.3 ($BUILD_NUMBER)" \
+            && git -c user.name=flix-bot -c user.email=bot@flixtoysofficial.com commit -qm "Unsigned Google Play bundle 1.5 ($BUILD_NUMBER)" \
             && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" play-bundle

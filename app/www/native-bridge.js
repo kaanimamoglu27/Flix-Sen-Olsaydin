@@ -1,5 +1,5 @@
 /* Flix Director native bridge (Capacitor 8).
-   The game calls window.FlixNative.{buy, restore, price, haptic}.
+   The game calls window.FlixNative.{buy, restore, price, amount, haptic}.
    On the web this file does nothing and the store runs as a clearly marked demo.
    Inside the iOS / Android app it connects to:
      - cordova-plugin-purchase (CdvPurchase v13) for App Store / Google Play in-app purchases
@@ -100,6 +100,8 @@
     },
     // localized price string from the store, e.g. "₺119,99"; null until the store has loaded
     price(id) { const p = store && store.get(id); return p && p.pricing ? p.pricing.price : null; },
+    // the same price as a number (for the "%.. fazla" labels of the coin packs); 0 until the store has loaded
+    amount(id) { const p = store && store.get(id); return p && p.pricing && p.pricing.priceMicros ? p.pricing.priceMicros / 1e6 : 0; },
     // called by the game once __dirGrant exists: delivers purchases that were approved before it loaded
     flush() { for (const t of waiting.splice(0)) if (deliver(t)) t.verify(); syncOwned(); },
     haptic

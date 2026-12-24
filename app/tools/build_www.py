@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds app/www/index.html (Flix Director iOS app) from the web game ../index.html and adds the app-only scripts (app/native/):
 head:  flix-net.js (online duels without claude.ai: window.claude.use shim, must run before the game), ads-config.js + ads.js
-       (AdMob, window.FlixAds), native-bridge.js (App Store purchases, window.FlixNative), flix-review.js (rating prompt)
+       (AdMob, window.FlixAds), native-bridge.js (App Store purchases, window.FlixNative), flix-review.js (rating prompt), flix-share.js (share card)
 end:   director-native.js (real ads / purchases in place of the demo ones), flix-privacy.js ("Gizlilik Seçenekleri" button)
 It also swaps the texts that only make sense on the web (demo notes, "open from the Claude artifact link").
 Fails loudly if a text it expects is gone, so a game update cannot silently ship a demo note. Usage: python3 tools/build_www.py"""
@@ -18,6 +18,11 @@ src = app.parent / 'index.html'
 www = app / 'www'
 s = src.read_text(encoding='utf-8')
 
+# the web page carries its own copy of the share bridge; the app loads native/flix-share.js (both must be the same text)
+share = '<script>' + (app / 'native' / 'flix-share.js').read_text(encoding='utf-8') + '</script>\n'
+if s.count(share) != 1: sys.exit('build_www: the inline share bridge differs from app/native/flix-share.js')
+s = s.replace(share, '')
+
 NATIVE = "(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())"
 SWAPS = [
     # online: the app talks to the FLIX online server, so the failure text is about the connection
@@ -29,7 +34,7 @@ SWAPS = [
     ("</p>${/github\\.io$/.test(location.hostname)?'':`", "</p>${(/github\\.io$/.test(location.hostname)||%s)?'':`" % NATIVE),
     # demo notes
     ("<small>Reklam · demo</small>", "<small>Reklam</small>"),
-    ("<div class=\"note\">Demo: gerçek ödeme alınmaz. App Store sürümünde Apple ile ödenir.</div>", "<div class=\"note\">Coin paketleri App Store üzerinden satın alınır.</div>"),
+    ("<div class=\"note\">Demo: gerçek ödeme alınmaz. App Store sürümünde Apple ile ödenir.</div>", "<div class=\"note\">Tek seferlik ödeme, abonelik yok. ${window.Capacitor&&Capacitor.getPlatform()==='android'?'Google Play':'App Store'} üzerinden ödenir.</div>"),
     ("<small>Demo: gerçek ödeme alınmaz. App Store sürümünde Apple ile ödenir.</small>", "<small></small>"),
     ("<div class=\"note\" style=\"text-align:center\">Demo: gerçek ödeme alınmaz. İstediğin zaman iptal edebilirsin.</div>", ""),
     (" Bu sürüm demo, ödeme alınmaz.", ""),
@@ -62,7 +67,7 @@ s = s.replace(_th, "const TH_URLS=['three.min.js','https://cdnjs")
 shutil.rmtree(www / 'fonts', ignore_errors=True); shutil.copytree(app / 'native' / 'fonts', www / 'fonts')
 shutil.copy(app / 'native' / 'three.min.js', www / 'three.min.js')
 if 'fonts.googleapis.com' in s: sys.exit('build_www: Google Fonts still referenced')
-HEAD = ['flix-net.js', 'ads-config.js', 'ads.js', 'native-bridge.js', 'flix-review.js']
+HEAD = ['flix-net.js', 'ads-config.js', 'ads.js', 'native-bridge.js', 'flix-review.js', 'flix-share.js']
 END = ['director-native.js', 'flix-privacy.js']
 for f in HEAD + END: shutil.copy(app / 'native' / f, www / f)
 i = s.find('<script')
