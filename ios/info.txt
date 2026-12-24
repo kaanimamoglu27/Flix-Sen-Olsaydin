@@ -1,0 +1,224 @@
+{
+  "BuildMachineOSBuild" => "26A434"
+  "CFBundleDevelopmentRegion" => "tr"
+  "CFBundleDisplayName" => "Flix Director"
+  "CFBundleExecutable" => "App"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIdentifier" => "com.flixtoys.director"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleLocalizations" => [
+    0 => "tr"
+  ]
+  "CFBundleName" => "App"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneSimulator"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "24C60"
+  "DTPlatformName" => "iphonesimulator"
+  "DTPlatformVersion" => "27.3"
+  "DTSDKBuild" => "24C60"
+  "DTSDKName" => "iphonesimulator27.3"
+  "DTXcode" => "2730"
+  "DTXcodeBuild" => "27C47"
+  "GADApplicationIdentifier" => "ca-app-pub-9939733946730095~1768089142"
+  "ITSAppUsesNonExemptEncryption" => false
+  "LSRequiresIPhoneOS" => true
+  "MinimumOSVersion" => "15.0"
+  "NSPhotoLibraryAddUsageDescription" => "Paylaşım kartını fotoğraflarına kaydetmek için kullanılır."
+  "NSUserTrackingUsageDescription" => "Reklamları sana daha uygun göstermek için kullanılır. Hayır dersen oyun aynı şekilde çalışır."
+  "SKAdNetworkItems" => [
+    0 => {
+      "SKAdNetworkIdentifier" => "cstr6suwn9.skadnetwork"
+    }
+    1 => {
+      "SKAdNetworkIdentifier" => "4fzdc2evr5.skadnetwork"
+    }
+    2 => {
+      "SKAdNetworkIdentifier" => "2fnua5tdw4.skadnetwork"
+    }
+    3 => {
+      "SKAdNetworkIdentifier" => "ydx93a7ass.skadnetwork"
+    }
+    4 => {
+      "SKAdNetworkIdentifier" => "p78axxw29g.skadnetwork"
+    }
+    5 => {
+      "SKAdNetworkIdentifier" => "v72qych5uu.skadnetwork"
+    }
+    6 => {
+      "SKAdNetworkIdentifier" => "ludvb6z3bs.skadnetwork"
+    }
+    7 => {
+      "SKAdNetworkIdentifier" => "cp8zw746q7.skadnetwork"
+    }
+    8 => {
+      "SKAdNetworkIdentifier" => "3sh42y64q3.skadnetwork"
+    }
+    9 => {
+      "SKAdNetworkIdentifier" => "c6k4g5qg8m.skadnetwork"
+    }
+    10 => {
+      "SKAdNetworkIdentifier" => "s39g8k73mm.skadnetwork"
+    }
+    11 => {
+      "SKAdNetworkIdentifier" => "3qy4746246.skadnetwork"
+    }
+    12 => {
+      "SKAdNetworkIdentifier" => "hs6bdukanm.skadnetwork"
+    }
+    13 => {
+      "SKAdNetworkIdentifier" => "mlmmfzh3r3.skadnetwork"
+    }
+    14 => {
+      "SKAdNetworkIdentifier" => "v4nxqhlyqp.skadnetwork"
+    }
+    15 => {
+      "SKAdNetworkIdentifier" => "wzmmz9fp6w.skadnetwork"
+    }
+    16 => {
+      "SKAdNetworkIdentifier" => "su67r6k2v3.skadnetwork"
+    }
+    17 => {
+      "SKAdNetworkIdentifier" => "yclnxrl5pm.skadnetwork"
+    }
+    18 => {
+      "SKAdNetworkIdentifier" => "7ug5zh24hu.skadnetwork"
+    }
+    19 => {
+      "SKAdNetworkIdentifier" => "gta9lk7p23.skadnetwork"
+    }
+    20 => {
+      "SKAdNetworkIdentifier" => "vutu7akeur.skadnetwork"
+    }
+    21 => {
+      "SKAdNetworkIdentifier" => "y5ghdn5j9k.skadnetwork"
+    }
+    22 => {
+      "SKAdNetworkIdentifier" => "v9wttpbfk9.skadnetwork"
+    }
+    23 => {
+      "SKAdNetworkIdentifier" => "n38lu8286q.skadnetwork"
+    }
+    24 => {
+      "SKAdNetworkIdentifier" => "47vhws6wlr.skadnetwork"
+    }
+    25 => {
+      "SKAdNetworkIdentifier" => "kbd757ywx3.skadnetwork"
+    }
+    26 => {
+      "SKAdNetworkIdentifier" => "9t245vhmpl.skadnetwork"
+    }
+    27 => {
+      "SKAdNetworkIdentifier" => "a2p9lx4jpn.skadnetwork"
+    }
+    28 => {
+      "SKAdNetworkIdentifier" => "22mmun2rn5.skadnetwork"
+    }
+    29 => {
+      "SKAdNetworkIdentifier" => "4468km3ulz.skadnetwork"
+    }
+    30 => {
+      "SKAdNetworkIdentifier" => "2u9pt9hc89.skadnetwork"
+    }
+    31 => {
+      "SKAdNetworkIdentifier" => "8s468mfl3y.skadnetwork"
+    }
+    32 => {
+      "SKAdNetworkIdentifier" => "ppxm28t8ap.skadnetwork"
+    }
+    33 => {
+      "SKAdNetworkIdentifier" => "uw77j35x4d.skadnetwork"
+    }
+    34 => {
+      "SKAdNetworkIdentifier" => "pwa73g5rt2.skadnetwork"
+    }
+    35 => {
+      "SKAdNetworkIdentifier" => "578prtvx9j.skadnetwork"
+    }
+    36 => {
+      "SKAdNetworkIdentifier" => "4dzt52r2t5.skadnetwork"
+    }
+    37 => {
+      "SKAdNetworkIdentifier" => "tl55sbb4fm.skadnetwork"
+    }
+    38 => {
+      "SKAdNetworkIdentifier" => "e5fvkxwrpn.skadnetwork"
+    }
+    39 => {
+      "SKAdNetworkIdentifier" => "8c4e2ghe7u.skadnetwork"
+    }
+    40 => {
+      "SKAdNetworkIdentifier" => "3rd42ekr43.skadnetwork"
+    }
+    41 => {
+      "SKAdNetworkIdentifier" => "3qcr597p9d.skadnetwork"
+    }
+  ]
+  "UIApplicationSceneManifest" => {
+    "UIApplicationSupportsMultipleScenes" => false
+    "UISceneConfigurations" => {
+      "UIWindowSceneSessionRoleApplication" => [
+        0 => {
+          "UISceneConfigurationName" => "Default Configuration"
+          "UISceneDelegateClassName" => "App.SceneDelegate"
+          "UISceneStoryboardFile" => "Main"
+        }
+      ]
+    }
+  }
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UILaunchStoryboardName" => "LaunchScreen"
+  "UIMainStoryboardFile" => "Main"
+  "UIRequiredDeviceCapabilities" => [
+    0 => "armv7"
+  ]
+  "UIRequiresFullScreen" => true
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+  ]
+  "UIViewControllerBasedStatusBarAppearance" => true
+}
+{
+  "NSPrivacyAccessedAPITypes" => [
+    0 => {
+      "NSPrivacyAccessedAPIType" => "NSPrivacyAccessedAPICategoryUserDefaults"
+      "NSPrivacyAccessedAPITypeReasons" => [
+        0 => "CA92.1"
+      ]
+    }
+    1 => {
+      "NSPrivacyAccessedAPIType" => "NSPrivacyAccessedAPICategoryFileTimestamp"
+      "NSPrivacyAccessedAPITypeReasons" => [
+        0 => "C617.1"
+      ]
+    }
+  ]
+  "NSPrivacyCollectedDataTypes" => [
+  ]
+  "NSPrivacyTracking" => false
+  "NSPrivacyTrackingDomains" => [
+  ]
+}
