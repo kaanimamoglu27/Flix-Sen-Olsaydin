@@ -1947,7 +1947,7 @@ function dareReady({M,you,real,title,key}){
   const my=[M.gh,M.ga], p=ptsOf(you,my), rp=real?ptsOf(you,real):0, h=M.sides.h.c, a=M.sides.a.c;
   const same=real&&real[0]===my[0]&&real[1]===my[1], up=real&&realBetter(you,my,real);
   const stamp=!real?(p===3?'Galibiyet':p===1?'Beraberlik':'Mağlubiyet'):same?'Hocayla aynı skor':up?(p>rp?'Sonucu değiştirdim':'Hocadan iyi'):p<rp||gdOf(you,my)<gdOf(you,real)?'Hoca haklıymış':'Sonuç değişmedi';
-  RCARD={my,real,h,a,you,title:title||'',key,stamp,p,kh:svgImg(kit(h),240),ka:svgImg(kit(a),240),cf:svgImg(coachSVG(COACH,!real||up||same?(p===0?'worried':'happy'):'worried'),300)};
+  RCARD={goals:[...new Set(M.scorers.filter(g=>g.s===you).map(g=>g.n))].join(', '),my,real,h,a,you,title:title||'',key,stamp,p,kh:svgImg(kit(h),240),ka:svgImg(kit(a),240),cf:svgImg(coachSVG(COACH,!real||up||same?(p===0?'worried':'happy'):'worried'),300)};
   try{ document.fonts.load('italic 900 90px "Barlow Condensed"','İŞĞ 0-9'); document.fonts.load('italic 800 40px "Barlow Condensed"','İŞĞ'); document.fonts.load('600 32px Rubik','İşğ'); }catch(e){}
   b.onclick=dareSend;
 }
@@ -1962,14 +1962,15 @@ function dareDraw(){
   c.textBaseline='alphabetic';
   /* başlık ve hoca */
   c.save(); c.translate(58,70); c.rotate(-.03); const kt=upTR(K.title); const ks=fitF(c,kt,800,44,560); const kw=c.measureText(kt).width; c.fillStyle=ND; c.fillRect(8,8,kw+44,64); c.fillStyle=NAVY; c.fillRect(0,0,kw+44,64); T(kt,22,34+ks*.33,YEL); c.restore();
-  const big=(t,y,s)=>{ const z=fitF(c,t,900,s,640); T(t,64,y+8,NAVY); T(t,56,y,'#fff'); return z; };
+  const big=(t,y,s)=>{ const z=fitF(c,t,900,s,612); T(t,64,y+8,NAVY); T(t,56,y,'#fff'); return z; };
   big('BEN HOCASI',258,150); big('OLSAYDIM',392,150);
   c.fillStyle=ND; c.beginPath(); c.arc(872,246,160,0,7); c.fill(); if(K.cf.complete&&K.cf.naturalWidth)c.drawImage(K.cf,716,82,300,300); c.lineWidth=12; c.strokeStyle=NAVY; c.beginPath(); c.arc(866,232,152,0,7); c.stroke();
   /* bilet */
   const bx=50,by=446,bw=980,bh=430; box(bx,by+14,bw,bh,28,NAVY); box(bx,by,bw,bh,28,PAP,9);
   for(const x of [bx,bx+bw]){ c.beginPath(); c.arc(x,by+300,26,0,7); c.fillStyle=RED; c.fill(); c.save(); c.beginPath(); c.rect(bx-4,by,bw+8,bh); c.clip(); c.beginPath(); c.arc(x,by+300,26,0,7); c.lineWidth=9; c.strokeStyle=NAVY; c.stroke(); c.restore(); c.fillStyle=RED; c.fillRect(x===bx?bx-40:bx+bw+5,by+262,35,76); }
   c.setLineDash([16,12]); c.strokeStyle='#d9c48e'; c.lineWidth=5; c.beginPath(); c.moveTo(bx+40,by+300); c.lineTo(bx+bw-40,by+300); c.stroke(); c.setLineDash([]);
-  for(const [im,x,n] of [[K.kh,bx+150,K.h],[K.ka,bx+bw-150,K.a]]){ if(im.complete&&im.naturalWidth)c.drawImage(im,x-92,by+28,184,184); const t=upTR(cname(n)); fitF(c,t,800,44,270); T(t,x,by+262,NAVY,'center'); }
+  for(const [im,x,n,me] of [[K.kh,bx+155,K.h,K.you==='h'],[K.ka,bx+bw-155,K.a,K.you==='a']]){ const t=upTR(cname(n)); if(me){ box(x-98,by+18,196,40,10,NAVY); fitF(c,'BENİM TAKIMIM',800,29,176); T('BENİM TAKIMIM',x-2,by+48,YEL,'center'); }
+    if(im.complete&&im.naturalWidth)c.drawImage(im,x-83,by+56,166,166); fitF(c,t,800,44,264); T(t,x,by+266,NAVY,'center'); }
   fitF(c,K.my.join('-'),900,270,400); T(K.my.join('-'),540,by+232,NAVY,'center');
   if(K.real){ c.font='600 34px Rubik,sans-serif'; T('Gerçekte bu maç',bx+56,by+380,'#6b6f8c'); const w=c.measureText('Gerçekte bu maç').width; box(bx+80+w,by+322,170,86,16,YEL,6); fitF(c,K.real.join('-'),900,76,140); T(K.real.join('-'),bx+165+w,by+392,NAVY,'center'); }
   else { c.font='600 34px Rubik,sans-serif'; T('Takımın başında ben vardım',bx+56,by+380,'#6b6f8c'); }
@@ -1980,6 +1981,7 @@ function dareDraw(){
   if(k){ c.font='700 25px Rubik,sans-serif'; T('KİLİT KARARIM',250,dy+48,YEL); fitF(c,k.m+'\'',900,120,170); T(k.m+'\'',150,dy+124,'#fff','center'); let t=k.t, s=52; const wrap=()=>{ const L=[]; let q=''; for(const w of t.split(' ')){ const z=q?q+' '+w:w; if(c.measureText(z).width>590&&q){ L.push(q); q=w; } else q=z; } L.push(q); return L; };
     let L; do{ c.font=`italic 800 ${s}px "Barlow Condensed",sans-serif`; L=wrap(); s-=4; }while(L.length>2&&s>26); L=L.slice(0,2); L.forEach((l,i)=>T(l,250,dy+(L.length>1?94:112)+i*(s+4)*1.02,'#fff')); T('',0,0,'#fff');
     box(872,dy+28,130,112,16,YEL); fitF(c,String(k.pts),900,78,110); T(String(k.pts),937,dy+98,NAVY,'center'); c.font='700 20px Rubik,sans-serif'; T('karar puanı',937,dy+126,NAVY,'center'); }
+  else if(K.goals){ c.font='700 25px Rubik,sans-serif'; T('GOLLERİMİZ',540,dy+52,YEL,'center'); fitF(c,K.goals,800,56,900); T(K.goals,540,dy+118,'#fff','center'); }
   else { const t=K.p===3?'Kadro benim, galibiyet benim':K.p===1?'Bir puanla döndük':'Bu sefer olmadı'; fitF(c,t,800,60,880); T(t,540,dy+104,'#fff','center'); }
   /* soru */
   fitF(c,'SEN OLSAYDIN NE YAPARDIN?',900,96,980); T('SEN OLSAYDIN NE YAPARDIN?',545,1197,NAVY,'center'); T('SEN OLSAYDIN NE YAPARDIN?',540,1191,YEL,'center');
