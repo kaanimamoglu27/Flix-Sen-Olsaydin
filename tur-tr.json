@@ -1,0 +1,491 @@
+{
+ "tr": {
+  "tr | Sen Olsaydın": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | ⭐ İlk adımların": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max"
+  ],
+  "tr | Fırtına FK – Şimşekspor": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | Fırtına FK hocası 45. dakikada 2 değişiklik yaptı. Sen olsan?": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | Hemen oyna": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | 2010'dan bugüne bir sezon seç": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | Bu hafta ve efsane maçlar": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | Mağaza": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | Nasıl oynanır?": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | Ses açık": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | Müzik açık": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | Hakkında": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | İlk adımların": [
+   "02-adimlar-se",
+   "02-adimlar-max"
+  ],
+  "tr | Takımınla gol at": [
+   "02-adimlar-se",
+   "02-adimlar-max"
+  ],
+  "tr | Bir maç kazan": [
+   "02-adimlar-se",
+   "02-adimlar-max"
+  ],
+  "tr | DEVAM": [
+   "02-adimlar-se",
+   "07-donem-pencere-se",
+   "02-adimlar-max",
+   "07-donem-pencere-max"
+  ],
+  "tr | Maç oynanıyor. Sonraki karar 30'": [
+   "03-ilk-basari-se",
+   "03-ilk-basari-max"
+  ],
+  "tr | ASL · 1 şut": [
+   "03-ilk-basari-se"
+  ],
+  "tr | Baskı": [
+   "03-ilk-basari-se",
+   "03-ilk-basari-max"
+  ],
+  "tr | 1 şut · KRT": [
+   "03-ilk-basari-se"
+  ],
+  "tr | Bağır": [
+   "03-ilk-basari-se",
+   "03-ilk-basari-max"
+  ],
+  "tr | 4' · karar anına gidiliyor": [
+   "03-ilk-basari-se"
+  ],
+  "tr | Maç başladı": [
+   "03-ilk-basari-se",
+   "03-ilk-basari-max"
+  ],
+  "tr | Üstte maç oynanıyor. Belli dakikalarda oyun durur ve altta karar kartları açılır. Beklemek istemezsen": [
+   "03-ilk-basari-se",
+   "03-ilk-basari-max"
+  ],
+  "tr | düğmesi seni karar anına götürür.": [
+   "03-ilk-basari-se",
+   "03-ilk-basari-max"
+  ],
+  "tr | Anladım": [
+   "03-ilk-basari-se",
+   "03-ilk-basari-max"
+  ],
+  "tr | İLK GOLÜN GELDİ!": [
+   "03-ilk-basari-se",
+   "03-ilk-basari-max"
+  ],
+  "tr | Devam et, sırada: 2 maç bitir": [
+   "03-ilk-basari-se",
+   "03-ilk-basari-max"
+  ],
+  "tr | İlk adımların tamam!": [
+   "04-uc-adim-se",
+   "04-uc-adim-max"
+  ],
+  "tr | Üç adımı da bitirdin. Hediyen hazır.": [
+   "04-uc-adim-se",
+   "04-uc-adim-max"
+  ],
+  "tr | AL": [
+   "04-uc-adim-se",
+   "10-hosgeldin-se",
+   "12-eski-oyuncu-se",
+   "04-uc-adim-max",
+   "10-hosgeldin-max",
+   "12-eski-oyuncu-max"
+  ],
+  "tr | ❄️ Kar şenliği": [
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "tr | 15 Şubat tarihine kadar": [
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "tr | Kar şenliği": [
+   "07-donem-pencere-se",
+   "07-donem-pencere-max"
+  ],
+  "tr | Menü ve sonuç kartın bu döneme özel. 15 Şubat günü kendiliğinden biter.": [
+   "07-donem-pencere-se",
+   "07-donem-pencere-max"
+  ],
+  "tr | Tekrar hoş geldin!": [
+   "10-hosgeldin-se",
+   "12-eski-oyuncu-se",
+   "10-hosgeldin-max",
+   "12-eski-oyuncu-max"
+  ],
+  "tr | Her şey bıraktığın gibi duruyor. Başlarken bu küçük hediye senin.": [
+   "10-hosgeldin-se",
+   "12-eski-oyuncu-se",
+   "10-hosgeldin-max",
+   "12-eski-oyuncu-max"
+  ],
+  "tr | 🌸 Çiçek şenliği": [
+   "12-eski-oyuncu-se",
+   "12-eski-oyuncu-max"
+  ],
+  "tr | 10 Mayıs tarihine kadar": [
+   "12-eski-oyuncu-se",
+   "12-eski-oyuncu-max"
+  ],
+  "tr | 🫧 Deniz şenliği": [
+   "13-yaz-se",
+   "13-yaz-max"
+  ],
+  "tr | 10 Ağustos tarihine kadar": [
+   "13-yaz-se",
+   "13-yaz-max"
+  ],
+  "tr | 🏮 Fener şenliği": [
+   "13-sonbahar-se",
+   "13-sonbahar-max"
+  ],
+  "tr | 5 Kasım tarihine kadar": [
+   "13-sonbahar-se",
+   "13-sonbahar-max"
+  ],
+  "tr | Hocanın yerinde sen ol": [
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | Gerçek maçlarda hocanın yerine geç. Kararını ver, gerçekte ne olduğunu gör.": [
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | ASL · 2 şut": [
+   "03-ilk-basari-max"
+  ],
+  "tr | 0 şut · KRT": [
+   "03-ilk-basari-max"
+  ],
+  "tr | İşte bu!": [
+   "03-ilk-basari-max"
+  ],
+  "tr | 6' · karar anına gidiliyor": [
+   "03-ilk-basari-max"
+  ]
+ },
+ "cut": {
+  "tr | genis 6: ⭐ İlk adımların 0/3": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "01-ilk-max",
+   "02-adimlar-max"
+  ],
+  "tr | genis 10: Bu hafta–Fırtına FK – ŞimşeksporFırtına FK hocası 45. dakika": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "10-hosgeldin-se",
+   "11-donem-disi-se",
+   "12-eski-oyuncu-se",
+   "13-yaz-se",
+   "13-sonbahar-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "06-donem-max",
+   "07-donem-pencere-max",
+   "10-hosgeldin-max",
+   "11-donem-disi-max",
+   "12-eski-oyuncu-max",
+   "13-yaz-max",
+   "13-sonbahar-max"
+  ],
+  "tr | genis 6: ⭐ İlk adımların 3/3": [
+   "04-uc-adim-se",
+   "04-uc-adim-max"
+  ],
+  "tr | genis 6: ❄️ Kar şenliği 15 Şubat tarihine kadar": [
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "tr | genis 6: 🌸 Çiçek şenliği 10 Mayıs tarihine kadar": [
+   "12-eski-oyuncu-se",
+   "12-eski-oyuncu-max"
+  ],
+  "tr | genis 6: 🫧 Deniz şenliği 10 Ağustos tarihine kadar": [
+   "13-yaz-se",
+   "13-yaz-max"
+  ],
+  "tr | genis 6: 🏮 Fener şenliği 5 Kasım tarihine kadar": [
+   "13-sonbahar-se",
+   "13-sonbahar-max"
+  ]
+ },
+ "miss": {},
+ "err": {},
+ "adim": [
+  "ok yeni tr se",
+  "ok donen tr se",
+  "ok eski tr se",
+  "ok donemler tr se",
+  "ok kart tr se",
+  "ok yeni tr max",
+  "ok donen tr max",
+  "ok eski tr max",
+  "ok donemler tr max",
+  "ok kart tr max"
+ ]
+}
