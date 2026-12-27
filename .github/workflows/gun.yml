@@ -1,0 +1,50 @@
+name: gun test
+on:
+  push:
+    branches: ['sonraki-surum-test']
+permissions:
+  contents: write
+concurrency:
+  group: gun-test
+  cancel-in-progress: true
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          set -eo pipefail; mkdir d
+          if [ -f kaynak/karne.js ]; then cd kaynak; npm i --no-save --no-audit --no-fund three@0.170.0 esbuild; python3 build.py ../index.html; cd ../app; python3 tools/build_www.py; cp www/index.html ../d/app-index.html; cd ..; fi
+          cp index.html d/index.html
+      - uses: actions/upload-artifact@v4
+        with: {name: derleme, path: d}
+  tur:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        l: ['tr']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: derleme, path: d}
+      - run: |
+          cp d/index.html index.html; pip install -q playwright; sudo apt-get install -y -q fonts-noto-core fonts-noto-color-emoji >/dev/null 2>&1 || true
+          set +e; N=$(echo ${{ matrix.l }} | cut -c1-2); python3 gun-test/tur.py ${{ github.event.repository.name }} out ${{ matrix.l }} 2>&1 | tee sonuc-$N.txt; mkdir -p out; mv sonuc-$N.txt out/; mv out/tur.json out/tur-$N.json; true
+      - uses: actions/upload-artifact@v4
+        with: {name: "tur-${{ strategy.job-index }}", path: out}
+  sonuc:
+    needs: [derle, tur]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: s, merge-multiple: true}
+      - run: |
+          cd s; git init -q; git checkout -q -b sonraki-surum-sonuc; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "gun test ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sonraki-surum-sonuc
