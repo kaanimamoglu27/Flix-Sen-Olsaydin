@@ -1,0 +1,1 @@
+Android: AdMob app id ca-app-pub-9939733946730095~3544094847 | version 1.5 code 1 | icon /home/runner/work/Flix-Sen-Olsaydin/Flix-Sen-Olsaydin/app/store/icon-1024.png | orientation portrait
